@@ -67,19 +67,6 @@ Non_dup_data <- Pro_GSVA_52_T %>% filter(!Pair %in% Dup_pair)
 Pro_GSVA_52_N <- filter(Pro_GSVA_52, Type == "P")
 Pro_GSVA_52_M <- bind_rows(Dup_data, Non_dup_data, Pro_GSVA_52_N)
 
-# GSVA_List <- list(
-#   RNA_GSVA_159 = RNA_GSVA_159,
-#   Pro_GSVA_159 = Pro_GSVA_159,
-#   RNA_GSVA_52  = RNA_GSVA_52,
-#   Pro_GSVA_52  = Pro_GSVA_52
-# )
-# 
-# purrr::iwalk(GSVA_List, ~ write.csv(
-#   .x,
-#   file = paste0("/home/data/user/shenxia/HCC/met_subtype/00_Code_2026/Github/DataProcess/", .y, ".csv"),
-#   row.names = FALSE
-# ))
-
 
 Index <- setdiff(colnames(RNA_GSVA_159),c("ID","Type","Pair"))
 # sub="dopamine metabolic process"
@@ -235,11 +222,6 @@ Meta_52_t <- Meta_52%>%filter(!is.na(compound.name)) %>%
               Pair  = rep(1:42, each = 2),
               Type  = ifelse(rownames(.) %in% Clinic_52$M_ID,"T","N" ),.)
  
-# Meta_52_t <- Meta_52%>% t()%>% as.data.frame()%>%
-#    cbind(sample.name=rownames(.),
-#         Pair  = sub("(P|T1?)$", "", rownames(.)),
-#         Type = ifelse(grepl("P$", rownames(.)), "P", "T"),.)
-
 Metabolites <- setdiff(colnames(Meta_52_t),c("sample.name", "Pair", "Type"))
 Meta_TvsN_52 <- purrr::map_dfr(Metabolites, function(sub) { 
   Data <- Meta_52_t %>%dplyr::select(sample.name, Type, Pair, Value = all_of(sub)) %>%
@@ -280,15 +262,6 @@ ggvenn(
   show_percentage = TRUE
 )
 
-# AQ$Log2FC_109 <- up_109$Log2FC[match(AQ$name,up_109$name)]
-# AQ$Pvalue_109 <- up_109$Pvalue[match(AQ$name,up_109$name)]
-# AQ$FDR_109 <- up_109$FDR[match(AQ$name,up_109$name)]
-# 
-# AQ$Log2FC_52 <- up_52$Log2FC[match(AQ$name,up_52$name)]
-# AQ$Pvalue_52 <- up_52$Pvalue[match(AQ$name,up_52$name)]
-# AQ$FDR_52 <- up_52$FDR[match(AQ$name,up_52$name)]
-# 
-# write.csv(AQ,file = "/home/data/user/shenxia/HCC/met_subtype/00_Code_2026/Github/DataProcess/TableS1AQ.csv")
 
 ######  Fig1D
 ### Dataprepare
